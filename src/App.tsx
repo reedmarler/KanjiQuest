@@ -68,6 +68,7 @@ const ProfilePage = lazy(() => import('./components/ProfilePage').then((module) 
 const SettingsPage = lazy(() => import('./components/SettingsPage').then((module) => ({ default: module.SettingsPage })))
 const DailyGoalsPage = lazy(() => import('./components/DailyGoalsPage').then((module) => ({ default: module.DailyGoalsPage })))
 const BackupSyncPage = lazy(() => import('./components/BackupSyncPage').then((module) => ({ default: module.BackupSyncPage })))
+const Mawari = lazy(() => import('./components/Mawari').then((module) => ({ default: module.Mawari })))
 
 /*
  * Copies of two tools, kept in Additional so they can be modernised before
@@ -1796,9 +1797,9 @@ function App() {
   if (view === 'sandbox') {
     return withMobileNav(
       <div className="app sandbox-page">
-        <main className="tool-menu-page">
-          {/* Scratch space: add experiments here, wipe it clean when done. */}
-        </main>
+        <Suspense fallback={<RouteLoading label="Mawari" />}>
+          <Mawari />
+        </Suspense>
       </div>,
     )
   }
