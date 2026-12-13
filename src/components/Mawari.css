@@ -8,21 +8,15 @@
 .mawari-category > svg { margin-left: auto; color: #bdb8ca; }
 .mawari-category-mark { display: grid; place-items: center; flex: none; width: 2.8rem; height: 2.8rem; border-radius: 5px; background: #4b3850; color: #f1c2d2; font-size: 1.45rem; }
 .mawari-category.is-verbs .mawari-category-mark { background: #254448; color: #8ee0d4; }
-.mawari-category.is-important .mawari-category-mark { background: #4e422e; color: #f1d37e; }
 .mawari-heading { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.15rem; }
 .mawari-heading h1 { margin: 0; }
 .mawari-back { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid #514b60; border-radius: 5px; background: #23202e; color: #f8f7fb; }
-.mawari-sets { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; }
-.mawari-sets button { flex: none; padding: .5rem .75rem; border: 1px solid #514b60; border-radius: 5px; background: transparent; color: #bcb7c9; font-size: .82rem; }
-.mawari-sets button.is-active { border-color: #8ddbd0; background: #24403f; color: #e7fcf8; }
-.mawari-word { margin-top: 1.4rem; border-top: 1px solid #514b60; }
-.mawari-word-count { padding-top: 1rem; color: #aaa5b7; font-size: .8rem; font-weight: 700; }
+.mawari-word { padding-top: 3rem; }
 .mawari-word-main { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 8rem; }
 .mawari-japanese { min-width: 0; overflow-wrap: anywhere; font-size: 3.2rem; font-weight: 750; line-height: 1.15; text-align: center; }
 .mawari-sound { display: grid; place-items: center; flex: none; width: 2.7rem; height: 2.7rem; padding: 0; border: 1px solid #514b60; border-radius: 5px; background: #23202e; color: #8ddbd0; }
 .mawari-reading { color: #bdb8ca; font-size: 1.05rem; text-align: center; }
 .mawari-english { margin-top: .8rem; color: #f3c5d6; font-size: 1.35rem; font-weight: 700; text-align: center; }
-.mawari-word-nav { display: flex; justify-content: space-between; margin-top: 2rem; }
+.mawari-word-nav { display: flex; justify-content: center; margin-top: 2rem; }
 .mawari-word-nav button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid #514b60; border-radius: 5px; background: #23202e; color: #f8f7fb; }
-.mawari-word-nav button:disabled { cursor: default; opacity: .35; }
 @media (max-width: 600px) { .mawari { padding-top: 3.5rem; } .mawari-japanese { font-size: 2.7rem; } }

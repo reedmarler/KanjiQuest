@@ -59,32 +59,4 @@ export const MAWARI_CATEGORIES: readonly MawariCategory[] = [
       ] },
     ],
   },
-  {
-    id: 'important', title: 'Important words', mark: '要', sets: [
-      { title: 'Time & amount', words: [
-        { japanese: '今', reading: 'いま', english: 'now' },
-        { japanese: '今日', reading: 'きょう', english: 'today' },
-        { japanese: '明日', reading: 'あした', english: 'tomorrow' },
-        { japanese: 'もう', reading: 'もう', english: 'already; more' },
-        { japanese: 'まだ', reading: 'まだ', english: 'still; not yet' },
-        { japanese: '少し', reading: 'すこし', english: 'a little' },
-      ] },
-      { title: 'Place & direction', words: [
-        { japanese: 'ここ', reading: 'ここ', english: 'here' },
-        { japanese: 'そこ', reading: 'そこ', english: 'there (near you)' },
-        { japanese: 'あそこ', reading: 'あそこ', english: 'over there' },
-        { japanese: '右', reading: 'みぎ', english: 'right' },
-        { japanese: '左', reading: 'ひだり', english: 'left' },
-        { japanese: '近く', reading: 'ちかく', english: 'nearby' },
-      ] },
-      { title: 'Connecting thoughts', words: [
-        { japanese: 'でも', reading: 'でも', english: 'but' },
-        { japanese: 'だから', reading: 'だから', english: 'so; therefore' },
-        { japanese: 'そして', reading: 'そして', english: 'and then' },
-        { japanese: 'もし', reading: 'もし', english: 'if' },
-        { japanese: 'たぶん', reading: 'たぶん', english: 'probably' },
-        { japanese: '本当に', reading: 'ほんとうに', english: 'really' },
-      ] },
-    ],
-  },
 ]
