@@ -1,158 +1,71 @@
 import { useState } from 'react'
-import { ArrowRight, RotateCcw, Volume2 } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Volume2 } from 'lucide-react'
+import { MAWARI_CATEGORIES } from '../data/mawariWords'
 import { speakJapanese } from '../lib/speech'
 import './Mawari.css'
 
-type CheckoutBeat = {
-  id: string
-  intent: string
-  lines: readonly [string, string]
-  meaning: string
-  choices: readonly string[]
-  replies: readonly { japanese: string; english: string }[]
-  words: readonly { japanese: string; meaning: string }[]
-}
-
-const CHECKOUT: readonly CheckoutBeat[] = [
-  {
-    id: 'heat',
-    intent: 'Heating the food',
-    lines: ['こちら、温めますか？', '温めはどうされますか？'],
-    meaning: 'Would you like this heated?',
-    choices: ['Heating the food', 'Choosing a bag', 'How to pay'],
-    replies: [
-      { japanese: 'はい、お願いします。', english: 'Yes, please.' },
-      { japanese: 'そのままで大丈夫です。', english: 'It is fine as it is.' },
-    ],
-    words: [{ japanese: '温める', meaning: 'to heat' }, { japanese: 'そのまま', meaning: 'as it is' }],
-  },
-  {
-    id: 'bag',
-    intent: 'Choosing a bag',
-    lines: ['袋はどうしますか？', '袋はご利用ですか？'],
-    meaning: 'Would you like a bag?',
-    choices: ['Choosing a bag', 'Heating the food', 'Getting a receipt'],
-    replies: [
-      { japanese: '一枚お願いします。', english: 'One, please.' },
-      { japanese: '袋は大丈夫です。', english: 'No bag, thanks.' },
-    ],
-    words: [{ japanese: '袋', meaning: 'bag' }, { japanese: '一枚', meaning: 'one flat item' }],
-  },
-  {
-    id: 'payment',
-    intent: 'How to pay',
-    lines: ['お支払いはどうされますか？', 'お支払い方法は？'],
-    meaning: 'How would you like to pay?',
-    choices: ['How to pay', 'Choosing a bag', 'Getting a receipt'],
-    replies: [
-      { japanese: 'カードでお願いします。', english: 'By card, please.' },
-      { japanese: '現金でお願いします。', english: 'In cash, please.' },
-    ],
-    words: [{ japanese: '支払い', meaning: 'payment' }, { japanese: '現金', meaning: 'cash' }],
-  },
-]
-
 export function Mawari() {
-  const [beatIndex, setBeatIndex] = useState(0)
-  const [variation, setVariation] = useState(0)
-  const [guess, setGuess] = useState<string | null>(null)
-  const [reply, setReply] = useState<string | null>(null)
-  const [showTranscript, setShowTranscript] = useState(false)
-  const beat = CHECKOUT[beatIndex]!
-  const line = beat.lines[variation]
-  const understood = guess === beat.intent
-  const finished = beatIndex === CHECKOUT.length - 1 && reply !== null
+  const [categoryIndex, setCategoryIndex] = useState<number | null>(null)
+  const [setIndex, setSetIndex] = useState(0)
+  const [wordIndex, setWordIndex] = useState(0)
+  const category = categoryIndex === null ? null : MAWARI_CATEGORIES[categoryIndex]
+  const selectedSet = category?.sets[setIndex]
+  const word = selectedSet?.words[wordIndex]
 
-  function replay() {
-    speakJapanese(line)
+  function openCategory(index: number) {
+    setCategoryIndex(index)
+    setSetIndex(0)
+    setWordIndex(0)
   }
 
-  function changeWording() {
-    setVariation((current) => 1 - current)
-    setGuess(null)
-    setReply(null)
-    setShowTranscript(false)
-  }
-
-  function next() {
-    setBeatIndex((current) => current + 1)
-    setGuess(null)
-    setReply(null)
-    setShowTranscript(false)
-  }
-
-  function restart() {
-    setBeatIndex(0)
-    setVariation((current) => 1 - current)
-    setGuess(null)
-    setReply(null)
-    setShowTranscript(false)
+  function openSet(index: number) {
+    setSetIndex(index)
+    setWordIndex(0)
   }
 
   return (
     <main className="mawari">
-      <header className="mawari-header">
-        <span className="mawari-kicker">回 MAWARI / EVERYDAY JAPANESE</span>
-        <h1>Konbini checkout</h1>
-        <p>You're buying a meal. The clerk speaks first.</p>
-      </header>
-
-      <div className="mawari-progress" aria-label={`Exchange ${beatIndex + 1} of ${CHECKOUT.length}`}>
-        {CHECKOUT.map((item, index) => <span key={item.id} className={index <= beatIndex ? 'is-current' : ''} />)}
-      </div>
-
-      <section className="mawari-exchange" aria-label="Checkout conversation">
-        <div className="mawari-speaker"><span className="mawari-speaker-mark" lang="ja">店</span><span>CLERK</span></div>
-        <div className="mawari-audio-row">
-          <button type="button" className="mawari-listen" onClick={replay}>
-            <Volume2 size={21} aria-hidden="true" /> Listen
-          </button>
-          {!understood && <button type="button" className="mawari-text-button" onClick={() => setShowTranscript((current) => !current)}>
-            {showTranscript ? 'Hide text' : 'Show text'}
-          </button>}
-        </div>
-        {(showTranscript || understood) && <p className="mawari-transcript" lang="ja">{line}</p>}
-        {understood && <p className="mawari-translation">{beat.meaning}</p>}
-      </section>
-
-      {!understood ? (
-        <section className="mawari-response" aria-label="Understand the clerk">
-          <h2>What did the clerk ask?</h2>
-          <div className="mawari-options">
-            {beat.choices.map((choice) => (
-              <button key={choice} type="button" className={guess === choice ? 'is-incorrect' : ''} onClick={() => setGuess(choice)}>
-                {choice}
+      {category === null ? (
+        <>
+          <h1>Mawari</h1>
+          <div className="mawari-categories">
+            {MAWARI_CATEGORIES.map((item, index) => (
+              <button key={item.id} type="button" className={`mawari-category is-${item.id}`} onClick={() => openCategory(index)}>
+                <span className="mawari-category-mark" lang="ja">{item.mark}</span>
+                <span>{item.title}</span>
+                <ChevronRight size={20} aria-hidden="true" />
               </button>
             ))}
           </div>
-          {guess && <p className="mawari-feedback" role="status">Try listening for the key word. You can replay or show the text.</p>}
-        </section>
+        </>
       ) : (
-        <section className="mawari-response" aria-label="Answer the clerk">
-          <h2>How would you reply?</h2>
-          <div className="mawari-options">
-            {beat.replies.map((option) => (
-              <button key={option.japanese} type="button" className={reply === option.japanese ? 'is-selected' : ''} onClick={() => setReply(option.japanese)}>
-                <span lang="ja">{option.japanese}</span><small>{option.english}</small>
-              </button>
+        <>
+          <header className="mawari-heading">
+            <button type="button" className="mawari-back" onClick={() => setCategoryIndex(null)} aria-label="Back to Mawari" title="Back to Mawari"><ArrowLeft size={21} /></button>
+            <h1>{category.title}</h1>
+          </header>
+          <div className="mawari-sets" role="group" aria-label="Word set">
+            {category.sets.map((item, index) => (
+              <button key={item.title} type="button" className={index === setIndex ? 'is-active' : ''} aria-pressed={index === setIndex} onClick={() => openSet(index)}>{item.title}</button>
             ))}
           </div>
-          {reply && <button type="button" className="mawari-reply-audio" onClick={() => speakJapanese(reply)}><Volume2 size={17} aria-hidden="true" /> Hear your reply</button>}
-        </section>
+          {word && selectedSet && (
+            <section className="mawari-word" aria-label={`${selectedSet.title} word ${wordIndex + 1} of ${selectedSet.words.length}`}>
+              <div className="mawari-word-count">{wordIndex + 1} / {selectedSet.words.length}</div>
+              <div className="mawari-word-main">
+                <div className="mawari-japanese" lang="ja" aria-live="polite">{word.japanese}</div>
+                <button type="button" className="mawari-sound" onClick={() => speakJapanese(word.japanese)} aria-label={`Hear ${word.japanese}`} title="Hear word"><Volume2 size={22} /></button>
+              </div>
+              <div className="mawari-reading" lang="ja">{word.reading}</div>
+              <div className="mawari-english">{word.english}</div>
+              <div className="mawari-word-nav">
+                <button type="button" onClick={() => setWordIndex((current) => Math.max(0, current - 1))} disabled={wordIndex === 0} aria-label="Previous word" title="Previous word"><ChevronLeft size={23} /></button>
+                <button type="button" onClick={() => setWordIndex((current) => Math.min(selectedSet.words.length - 1, current + 1))} disabled={wordIndex === selectedSet.words.length - 1} aria-label="Next word" title="Next word"><ChevronRight size={23} /></button>
+              </div>
+            </section>
+          )}
+        </>
       )}
-
-      {understood && (
-        <div className="mawari-words">
-          {beat.words.map((word) => <span key={word.japanese}><b lang="ja">{word.japanese}</b> {word.meaning}</span>)}
-        </div>
-      )}
-
-      <footer className="mawari-actions">
-        {finished && <p className="mawari-complete" role="status">Checkout complete.</p>}
-        {reply && !finished && <button type="button" className="mawari-next" onClick={next}>Continue <ArrowRight size={18} aria-hidden="true" /></button>}
-        {finished && <button type="button" className="mawari-next" onClick={restart}>Another checkout <RotateCcw size={18} aria-hidden="true" /></button>}
-        <button type="button" className="mawari-variant" onClick={changeWording}><RotateCcw size={16} aria-hidden="true" /> Different wording</button>
-      </footer>
     </main>
   )
 }

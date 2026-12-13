@@ -1,35 +1,28 @@
 .sandbox-page { padding-top: 1.4rem; }
-.mawari { width: min(100%, 42rem); margin: 0 auto; padding: 1.1rem 0 6rem; color: #f8f7fb; }
-.mawari-header { padding: 0 0 1.3rem; }
-.mawari-kicker { color: #75d6c3; font-size: .7rem; font-weight: 800; }
-.mawari-header h1 { margin: .4rem 0 .25rem; font-size: 2.2rem; line-height: 1.1; }
-.mawari-header p { margin: 0; color: #bbb7c8; font-size: .92rem; }
-.mawari-progress { display: flex; gap: .35rem; margin: .2rem 0 1rem; }
-.mawari-progress span { height: 3px; flex: 1; background: #444052; }
-.mawari-progress span.is-current { background: #75d6c3; }
-.mawari-exchange { min-height: 10rem; padding: 1.1rem 1.2rem; border: 1px solid #514b60; border-radius: 7px; background: #272432; }
-.mawari-speaker { display: flex; align-items: center; gap: .55rem; color: #b5b1c0; font-size: .7rem; font-weight: 800; }
-.mawari-speaker-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #41364c; color: #f3c3d1; font-size: 1rem; letter-spacing: 0; }
-.mawari-audio-row { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: 1.15rem; }
+.mawari { width: min(100%, 38rem); min-height: 62dvh; margin: 0 auto; padding: 1rem 0 5rem; color: #f8f7fb; }
+.mawari h1 { margin: 0 0 1.4rem; font-size: 1.8rem; line-height: 1.2; }
 .mawari button { cursor: pointer; font: inherit; }
-.mawari-listen { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.9rem; padding: .5rem 1.15rem; border: 0; border-radius: 5px; background: #75d6c3; color: #151b20; font-weight: 800 !important; }
-.mawari-text-button, .mawari-reply-audio, .mawari-variant { border: 0; background: transparent; color: #c5c0d0; }
-.mawari-transcript { margin: 1.15rem 0 .2rem; font-size: 1.55rem; font-weight: 700; line-height: 1.35; }
-.mawari-translation { margin: .3rem 0 0; color: #c7c1d0; font-size: .9rem; }
-.mawari-response { margin-top: 1.5rem; }
-.mawari-response h2 { margin: 0 0 .7rem; font-size: 1rem; }
-.mawari-options { display: grid; gap: .5rem; }
-.mawari-options button { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; min-height: 3.2rem; padding: .7rem .9rem; border: 1px solid #514b60; border-radius: 5px; background: #211e2a; color: #f8f7fb; text-align: left; }
-.mawari-options button:hover, .mawari-options button:focus-visible { border-color: #75d6c3; }
-.mawari-options button.is-selected { border-color: #75d6c3; background: #223b39; }
-.mawari-options button.is-incorrect { border-color: #df8c9b; }
-.mawari-options small { color: #bab5c5; font-size: .78rem; }
-.mawari-feedback { margin: .7rem 0 0; color: #f4b9c5; font-size: .85rem; }
-.mawari-reply-audio { display: inline-flex; align-items: center; gap: .4rem; margin-top: .75rem; padding: .3rem 0; }
-.mawari-words { display: flex; flex-wrap: wrap; gap: .45rem .8rem; margin-top: 1.25rem; padding-top: .8rem; border-top: 1px solid #514b60; color: #bdb9c7; font-size: .84rem; }
-.mawari-words b { color: #f8f7fb; }
-.mawari-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
-.mawari-complete { width: 100%; margin: 0; color: #75d6c3; font-weight: 700; }
-.mawari-next { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.9rem; padding: .5rem .9rem; border: 0; border-radius: 5px; background: #f2bfd0; color: #201724; font-weight: 800 !important; }
-.mawari-variant { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 0; }
-@media (max-width: 600px) { .mawari { padding-top: 1rem; } .mawari-header h1 { font-size: 1.85rem; } }
+.mawari-categories { display: grid; gap: .7rem; }
+.mawari-category { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 5.5rem; padding: .9rem 1.1rem; border: 1px solid #514b60; border-radius: 7px; background: #23202e; color: #f8f7fb; text-align: left; font-size: 1.15rem !important; font-weight: 750 !important; }
+.mawari-category:hover, .mawari-category:focus-visible { border-color: #e5b6cb; }
+.mawari-category > svg { margin-left: auto; color: #bdb8ca; }
+.mawari-category-mark { display: grid; place-items: center; flex: none; width: 2.8rem; height: 2.8rem; border-radius: 5px; background: #4b3850; color: #f1c2d2; font-size: 1.45rem; }
+.mawari-category.is-verbs .mawari-category-mark { background: #254448; color: #8ee0d4; }
+.mawari-category.is-important .mawari-category-mark { background: #4e422e; color: #f1d37e; }
+.mawari-heading { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.15rem; }
+.mawari-heading h1 { margin: 0; }
+.mawari-back { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid #514b60; border-radius: 5px; background: #23202e; color: #f8f7fb; }
+.mawari-sets { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; }
+.mawari-sets button { flex: none; padding: .5rem .75rem; border: 1px solid #514b60; border-radius: 5px; background: transparent; color: #bcb7c9; font-size: .82rem; }
+.mawari-sets button.is-active { border-color: #8ddbd0; background: #24403f; color: #e7fcf8; }
+.mawari-word { margin-top: 1.4rem; border-top: 1px solid #514b60; }
+.mawari-word-count { padding-top: 1rem; color: #aaa5b7; font-size: .8rem; font-weight: 700; }
+.mawari-word-main { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 8rem; }
+.mawari-japanese { min-width: 0; overflow-wrap: anywhere; font-size: 3.2rem; font-weight: 750; line-height: 1.15; text-align: center; }
+.mawari-sound { display: grid; place-items: center; flex: none; width: 2.7rem; height: 2.7rem; padding: 0; border: 1px solid #514b60; border-radius: 5px; background: #23202e; color: #8ddbd0; }
+.mawari-reading { color: #bdb8ca; font-size: 1.05rem; text-align: center; }
+.mawari-english { margin-top: .8rem; color: #f3c5d6; font-size: 1.35rem; font-weight: 700; text-align: center; }
+.mawari-word-nav { display: flex; justify-content: space-between; margin-top: 2rem; }
+.mawari-word-nav button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid #514b60; border-radius: 5px; background: #23202e; color: #f8f7fb; }
+.mawari-word-nav button:disabled { cursor: default; opacity: .35; }
+@media (max-width: 600px) { .mawari { padding-top: .5rem; } .mawari-japanese { font-size: 2.7rem; } }
