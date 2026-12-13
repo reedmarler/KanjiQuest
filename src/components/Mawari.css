@@ -1,5 +1,5 @@
 .sandbox-page { padding-top: 1.4rem; }
-.mawari { width: min(100%, 38rem); min-height: 62dvh; margin: 0 auto; padding: 1rem 0 5rem; color: #f8f7fb; }
+.mawari { width: min(100%, 38rem); min-height: 62dvh; margin: 0 auto; padding: 4rem 0 5rem; color: #f8f7fb; }
 .mawari h1 { margin: 0 0 1.4rem; font-size: 1.8rem; line-height: 1.2; }
 .mawari button { cursor: pointer; font: inherit; }
 .mawari-categories { display: grid; gap: .7rem; }
@@ -25,4 +25,4 @@
 .mawari-word-nav { display: flex; justify-content: space-between; margin-top: 2rem; }
 .mawari-word-nav button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid #514b60; border-radius: 5px; background: #23202e; color: #f8f7fb; }
 .mawari-word-nav button:disabled { cursor: default; opacity: .35; }
-@media (max-width: 600px) { .mawari { padding-top: .5rem; } .mawari-japanese { font-size: 2.7rem; } }
+@media (max-width: 600px) { .mawari { padding-top: 3.5rem; } .mawari-japanese { font-size: 2.7rem; } }
